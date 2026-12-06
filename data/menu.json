@@ -31,6 +31,11 @@
       "button": false
     },
     {
+      "label": "Get Involved",
+      "url": "get-involved-personal.html",
+      "button": false
+    },
+    {
       "label": "Contact",
       "url": "contact.html",
       "button": false
