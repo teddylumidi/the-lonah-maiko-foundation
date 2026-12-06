@@ -1973,6 +1973,16 @@ footer {
     transform: scale(1.1);
 }
 
+.tiktok-icon {
+    background: #000;
+    box-shadow: inset -2px -2px 0 #FE2C55, inset 2px 2px 0 #25F4EE;
+}
+
+.tiktok-icon:hover {
+    background: #222;
+    transform: scale(1.1);
+}
+
 /* Image Loading States */
 img[loading="lazy"] {
     background: #f0f0f0;
@@ -2381,3 +2391,16 @@ footer { background: linear-gradient(180deg, #0A2F3F 0%, #071C27 100%) !importan
 .cms-section { margin-top: 10px; }
 .cms-section-media img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 14px; display: block; margin-bottom: 18px; }
 .cms-section-btn { display: inline-block; margin-top: 10px; padding: 12px 24px; border-radius: 8px; background: var(--accent); color: var(--primary-dark) !important; font-weight: 800; text-decoration: none; }
+
+/* Desktop nav fit (9 menu items incl. Get Involved) */
+@media (min-width: 901px) and (max-width: 1440px) {
+    .main-nav { gap: 2px; }
+    .main-nav .nav-link { padding: 6px 7px; font-size: 0.86rem; }
+    .main-nav .donate-btn { padding: 8px 14px; }
+}
+@media (min-width: 768px) and (max-width: 1180px) {
+    .logo span { font-size: 0.9rem; max-width: 170px; white-space: normal; line-height: 1.2; }
+    .main-nav { gap: 0; }
+    .main-nav .nav-link { padding: 5px 5px; font-size: 0.78rem; }
+    .main-nav .donate-btn { padding: 7px 10px; }
+}
