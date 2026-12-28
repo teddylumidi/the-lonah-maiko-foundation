@@ -131,6 +131,12 @@
         .lmf-fold-btn { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 18px; padding: 10px 18px; border: 2px solid #007A87; border-radius: 999px; background: #fff; color: #007A87; font-weight: 700; cursor: pointer; font-size: .95rem; }
         .lmf-fold-btn:hover { background: #007A87; color: #fff; }
         .news-grid { gap: 20px !important; }
+        .story-count { position: absolute; top: 10px; right: 10px; background: rgba(10,47,63,.75); color: #fff; font-size: .8rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+        .medical-camp-featured .story-carousel { border-radius: 0; }
+        .story-carousel { top: auto !important; }
+        .medical-camp-featured { position: static !important; padding: 0 !important; max-height: none !important; background: none !important; }
+        @media (min-width: 992px) { .story-slide { aspect-ratio: 1 / 1; } .story-slide--poster { aspect-ratio: 1 / 1; } }
+        .medical-camp-featured .story-slide img { width: 100% !important; height: 100% !important; max-height: none !important; aspect-ratio: auto !important; object-fit: cover !important; margin: 0 !important; }
     </style>
 </head>
 <body>
@@ -232,7 +238,7 @@
         <section class="section container" aria-labelledby="story-reunited">
             <article class="featured-story">
                 <div class="story-carousel" aria-roledescription="carousel" aria-label="Photos: Restoring Hope, Reuniting Families">
-                    <div class="story-track" id="story-track" tabindex="0">
+                    <div class="story-track" tabindex="0">
                         <figure class="story-slide story-slide--poster"><img data-img="news.img02" src="Images/news-reunited/08.jpeg" alt="LMF appeal poster: Give six children a brighter future" ></figure>
                         <figure class="story-slide"><img data-img="news.img03" src="Images/news-reunited/01.jpeg" loading="lazy" alt="Four of the six children in their new school uniforms with their older brother, Ikonge village" ></figure>
                         <figure class="story-slide"><img data-img="news.img04" src="Images/news-reunited/02.jpeg" alt="Children receiving new folders and exercise books from the Lonah Maiko Foundation" loading="lazy" ></figure>
@@ -244,7 +250,7 @@
                     </div>
                     <button type="button" class="story-nav prev" aria-label="Previous photo">&#8249;</button>
                     <button type="button" class="story-nav next" aria-label="Next photo">&#8250;</button>
-                    <div class="story-dots" aria-hidden="true"></div>
+                    <div class="story-dots" aria-hidden="true"></div><div class="story-count"></div>
                 </div>
                 <div class="story-body">
                     <div data-text="news.t005" data-text-src="700e6106" class="news-date">27 November 2026 &middot; Ikonge Village</div>
@@ -348,22 +354,6 @@
             </div>
         </section>
 
-        <section class="section container">
-            <h3 data-text="news.t032" data-text-src="4e05b26f" class="section-title">Subscribe to Our Newsletter</h3>
-            <p data-text="news.t033" data-text-src="42d56514" class="section-subtitle">Get regular updates on our latest initiatives and impact stories.</p>
-            <div style="max-width: 600px; margin: 30px auto;">
-                <form method="POST" action="https://formsubmit.co/lonahmaikofoundation@gmail.com" class="newsletter-form">
-                    <input type="hidden" name="_subject" value="New Newsletter Subscriber">
-                    <input type="hidden" name="_next" value="https://thelonahmaikofoundation.com/news.html">
-                    <input type="hidden" name="_captcha" value="false">
-                    <input type="text" name="_honey" style="display:none">
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                        <input type="email" name="email" placeholder="Enter your email" required style="flex: 1; min-width: 200px; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem;">
-                        <button type="submit" class="button">Subscribe</button>
-                    </div>
-                </form>
-            </div>
-        </section>
     </main>
 
         <footer role="contentinfo">
@@ -393,25 +383,44 @@
     </footer>
     <script src="js/main.js" defer></script>
     <script>
-    (function () {
-        var track = document.getElementById('story-track'); if (!track) return;
-        var slides = track.children, dots = document.querySelector('.story-dots');
-        for (var i = 0; i < slides.length; i++) dots.appendChild(document.createElement('span'));
-        function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
-        function mark() { var n = idx(); [].forEach.call(dots.children, function (d, i) { d.className = i === n ? 'on' : ''; }); }
-        function go(n) { n = (n + slides.length) % slides.length; track.scrollTo({ left: n * track.clientWidth }); }
-        document.querySelector('.story-nav.prev').addEventListener('click', function () { go(idx() - 1); });
-        document.querySelector('.story-nav.next').addEventListener('click', function () { go(idx() + 1); });
-        track.addEventListener('scroll', function () { window.requestAnimationFrame(mark); });
-        track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(idx() + 1); if (e.key === 'ArrowLeft') go(idx() - 1); });
-        mark();
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, timer;
-        function auto() { if (!reduce) timer = setInterval(function () { go(idx() + 1); }, 5000); }
-        track.parentNode.addEventListener('mouseenter', function () { clearInterval(timer); });
-        track.parentNode.addEventListener('mouseleave', auto);
-        track.addEventListener('touchstart', function () { clearInterval(timer); }, { passive: true });
-        auto();
-    })();
+    window.lmfSlides = function (srcs, alts, label) {
+        var f = srcs.map(function (src, i) { return '<figure class="story-slide"><img src="' + src + '" alt="' + (alts[i] || label || '').replace(/"/g, '&quot;') + '"' + (i ? ' loading="lazy"' : '') + '></figure>'; }).join('');
+        return '<div class="story-carousel" aria-roledescription="carousel" aria-label="Photos: ' + (label || '').replace(/"/g, '&quot;') + '"><div class="story-track" tabindex="0">' + f + '</div>' +
+            '<button type="button" class="story-nav prev" aria-label="Previous photo">&#8249;</button><button type="button" class="story-nav next" aria-label="Next photo">&#8250;</button><div class="story-dots" aria-hidden="true"></div><div class="story-count"></div></div>';
+    };
+    window.lmfInitCarousels = function (root) {
+        (root || document).querySelectorAll('.story-carousel').forEach(function (c) {
+            var track = c.querySelector('.story-track'); if (!track || c.dataset.ready) return; c.dataset.ready = 1;
+            var slides = track.children, dots = c.querySelector('.story-dots'), count = c.querySelector('.story-count');
+            if (dots) for (var i = 0; i < slides.length; i++) dots.appendChild(document.createElement('span'));
+            function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
+            function mark() { var n = idx(); if (dots) [].forEach.call(dots.children, function (d, i) { d.className = i === n ? 'on' : ''; }); if (count) count.textContent = (n + 1) + ' / ' + slides.length; }
+            function go(n) { n = (n + slides.length) % slides.length; track.scrollTo({ left: n * track.clientWidth }); }
+            c.querySelector('.story-nav.prev').addEventListener('click', function () { go(idx() - 1); });
+            c.querySelector('.story-nav.next').addEventListener('click', function () { go(idx() + 1); });
+            track.addEventListener('scroll', function () { window.requestAnimationFrame(mark); });
+            track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(idx() + 1); if (e.key === 'ArrowLeft') go(idx() - 1); });
+            mark();
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, timer;
+            function auto() { clearInterval(timer); if (!reduce) timer = setInterval(function () { go(idx() + 1); }, 5000); }
+            c.addEventListener('mouseenter', function () { clearInterval(timer); });
+            c.addEventListener('mouseleave', auto);
+            track.addEventListener('touchstart', function () { clearInterval(timer); }, { passive: true });
+            auto();
+        });
+    };
+    document.addEventListener('DOMContentLoaded', function () {
+        var mc = document.querySelector('.medical-camp-story');
+        if (mc) {
+            var imgs = [].map.call(mc.querySelectorAll('.medical-camp-gallery img'), function (i) { return i; });
+            var feat = mc.querySelector('.medical-camp-featured');
+            if (imgs.length && feat) {
+                feat.innerHTML = lmfSlides(imgs.map(function (i) { return i.getAttribute('src'); }), imgs.map(function (i) { return i.alt; }), 'Medical camp at Ikonge Village');
+                var g = mc.querySelector('.medical-camp-gallery'); if (g) g.remove();
+            }
+        }
+        lmfInitCarousels();
+    });
     </script>
     <script>
     /* Stories added in Pages CMS (data/news.json), newest first */
@@ -420,7 +429,8 @@
         if (!Array.isArray(items) || !items.length) return;
         var wrap = document.getElementById('cms-news'), esc = function (t) { var d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; };
         wrap.innerHTML = items.map(function (n) {
-            var img = n.image ? '<div class="story-carousel"><img data-img="news.img16" src="' + esc(n.image) + '" alt="' + esc(n.title) + '" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;"></div>' : '';
+            var pics = (Array.isArray(n.images) && n.images.length ? n.images : (n.image ? [n.image] : [])).map(function (p) { return lmfAsset(typeof p === 'string' ? p : (p.src || p.image)); });
+            var img = pics.length ? lmfSlides(pics.map(esc), [], n.title) : '';
             var meta = [n.date, n.place].filter(Boolean).map(esc).join(' &middot; ');
             return '<article class="featured-story" style="margin-bottom:28px;">' + img + '<div class="story-body">' +
                 (meta ? '<div class="news-date">' + meta + '</div>' : '') + '<h4>' + esc(n.title) + '</h4>' +
@@ -429,6 +439,7 @@
         }).join('');
         wrap.hidden = false;
         if (window.lmfFold) lmfFold(wrap);
+        if (window.lmfInitCarousels) lmfInitCarousels(wrap);
     });
     });
     </script>
