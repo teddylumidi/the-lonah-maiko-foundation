@@ -113,6 +113,24 @@
             .medical-camp-gallery-grid img { height: 145px; }
         }
 
+
+        /* Compact news layout: tighter spacing, side-by-side stories, long text folds */
+        #main-content > .section { padding-top: 28px; padding-bottom: 28px; }
+        #main-content > .section:first-of-type { padding-bottom: 8px; }
+        #cms-news .featured-story { margin-bottom: 0 !important; }
+        @media (min-width: 992px) {
+            .medical-camp-story { display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; }
+            .medical-camp-featured { position: sticky; top: 16px; }
+            .medical-camp-featured img { aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+            .featured-story .story-carousel img[data-img="news.img16"] { aspect-ratio: 4 / 5 !important; }
+        }
+        .lmf-fold { position: relative; max-height: 460px; overflow: hidden; transition: max-height .4s ease; }
+        .lmf-fold::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: linear-gradient(rgba(255,255,255,0), #fff 85%); pointer-events: none; }
+        .lmf-fold.open { max-height: none; }
+        .lmf-fold.open::after { display: none; }
+        .lmf-fold-btn { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 18px; padding: 10px 18px; border: 2px solid #007A87; border-radius: 999px; background: #fff; color: #007A87; font-weight: 700; cursor: pointer; font-size: .95rem; }
+        .lmf-fold-btn:hover { background: #007A87; color: #fff; }
+        .news-grid { gap: 20px !important; }
     </style>
 </head>
 <body>
@@ -410,8 +428,39 @@
                 '<a href="donate.html" class="donate-button story-cta">Support our work</a></div></article>';
         }).join('');
         wrap.hidden = false;
+        if (window.lmfFold) lmfFold(wrap);
     });
     });
+    </script>
+
+    <script>
+    window.lmfFold = function (root) {
+        (root || document).querySelectorAll('.story-body, .medical-camp-content').forEach(function (b) {
+            if (b.dataset.folded) return;
+            var keep = b.querySelectorAll('.news-date, h2, h4, .story-lede');
+            var inner = document.createElement('div'); inner.className = 'lmf-fold';
+            var last = keep.length ? keep[keep.length - 1] : null;
+            var nodes = []; var started = !last;
+            Array.prototype.slice.call(b.childNodes).forEach(function (n) { if (started) nodes.push(n); if (n === last) started = true; });
+            var cta = b.querySelector('.story-cta');
+            nodes = nodes.filter(function (n) { return n !== cta; });
+            if (!nodes.length) return;
+            nodes.forEach(function (n) { inner.appendChild(n); });
+            b.insertBefore(inner, cta || null);
+            b.dataset.folded = 1;
+            if (inner.scrollHeight <= 520) { inner.classList.add('open'); return; }
+            var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'lmf-fold-btn'; btn.textContent = 'Read full story \u2193';
+            btn.setAttribute('aria-expanded', 'false');
+            btn.onclick = function () {
+                var o = inner.classList.toggle('open');
+                btn.textContent = o ? 'Show less \u2191' : 'Read full story \u2193';
+                btn.setAttribute('aria-expanded', o);
+                if (!o) b.closest('article').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+            b.insertBefore(btn, cta || null);
+        });
+    };
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(function(){ lmfFold(); }, 50); });
     </script>
 </body>
 </html>
