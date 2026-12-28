@@ -157,11 +157,7 @@
                 </div>
                 <div class="feed-card yt-card">
                     <h4>YouTube</h4>
-                    <a href="https://www.youtube.com/@lonahmaikofoundation" target="_blank" rel="noopener noreferrer" class="yt-promo" aria-label="Open our YouTube channel">
-                        <span class="yt-play" aria-hidden="true">&#9658;</span>
-                        <strong>Lonah Maiko Foundation</strong>
-                        <span>Videos from our camps, outreach and the children we support.</span>
-                    </a>
+                    <div class="yt-embed"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UU6BMrFhHioGF2kLFhdRSCfg" title="Latest videos from The Lonah Maiko Foundation on YouTube" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
                     <a href="https://www.youtube.com/@lonahmaikofoundation?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="button feed-btn">Subscribe on YouTube</a>
                 </div>
                 <div class="feed-card">
@@ -179,6 +175,8 @@
                 .feed-card h4{color:#0A2F3F;margin:0 0 14px;font-size:1.25rem}
                 .fb-wrap{display:flex;justify-content:center;min-height:200px}
                 .feed-btn{display:block;margin-top:16px}
+                .yt-embed{position:relative;aspect-ratio:9/16;max-height:560px;margin:0 auto;border-radius:12px;overflow:hidden;background:#000}
+                .yt-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
                 .yt-promo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:300px;border-radius:12px;background:linear-gradient(135deg,#0A2F3F,#007A87);color:#fff;text-decoration:none;padding:24px}
                 .yt-promo strong{font-size:1.2rem}
                 .yt-play{width:72px;height:50px;border-radius:12px;background:#ff0000;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#fff}
