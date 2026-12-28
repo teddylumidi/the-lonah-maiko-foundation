@@ -64,7 +64,13 @@
                 <p>Our programme promotes meaningful service, cultural exchange, skills sharing and sustainable community development.</p>
                 <div class="vol-btns"><a href="#apply" class="button">Apply to Volunteer</a><a href="contact.html" class="button vol-btn-alt">Contact Us</a></div>
             </div>
-            <figure class="vol-photo"><img src="Images/volunteers-children.jpg" alt="Volunteers carrying smiling pupils at a school in Kenya" loading="lazy" width="720" height="619"><figcaption>Volunteers sharing a joyful day with pupils.</figcaption></figure>
+            <div class="vol-photo vs" aria-roledescription="carousel" aria-label="Volunteers in action">
+                <div class="vs-frame"><figure class="vs-slide on"><img src="Images/volunteer/01.jpg" alt="Geography lesson: a volunteer teaching the map of Africa"><figcaption>Teaching in schools</figcaption></figure><figure class="vs-slide"><img src="Images/volunteer/02.jpg" alt="Volunteers leading a fun song and movement session" loading="lazy"><figcaption>Early-years activities</figcaption></figure><figure class="vs-slide"><img src="Images/volunteer/03.jpg" alt="A volunteer sharing a joyful moment with a pupil" loading="lazy"><figcaption>Making lasting friendships</figcaption></figure><figure class="vs-slide"><img src="Images/volunteer/04.jpg" alt="Volunteers carrying smiling pupils at school" loading="lazy"><figcaption>Play and mentorship</figcaption></figure><figure class="vs-slide"><img src="Images/volunteer/05.jpg" alt="Volunteers meeting the local school team" loading="lazy"><figcaption>Planning with the community</figcaption></figure><figure class="vs-slide"><img src="Images/volunteer/06.jpg" alt="Volunteers handing over learning materials" loading="lazy"><figcaption>Sharing resources</figcaption></figure>
+                    <button type="button" class="vs-nav prev" aria-label="Previous photo">&#8249;</button>
+                    <button type="button" class="vs-nav next" aria-label="Next photo">&#8250;</button>
+                </div>
+                <div class="vs-thumbs"><button type="button" class="vs-thumb on" aria-label="Show photo 1"><img src="Images/volunteer/01.jpg" alt="" loading="lazy"></button><button type="button" class="vs-thumb" aria-label="Show photo 2"><img src="Images/volunteer/02.jpg" alt="" loading="lazy"></button><button type="button" class="vs-thumb" aria-label="Show photo 3"><img src="Images/volunteer/03.jpg" alt="" loading="lazy"></button><button type="button" class="vs-thumb" aria-label="Show photo 4"><img src="Images/volunteer/04.jpg" alt="" loading="lazy"></button><button type="button" class="vs-thumb" aria-label="Show photo 5"><img src="Images/volunteer/05.jpg" alt="" loading="lazy"></button><button type="button" class="vs-thumb" aria-label="Show photo 6"><img src="Images/volunteer/06.jpg" alt="" loading="lazy"></button></div>
+            </div>
         </section>
 
         <section class="section vol-band">
@@ -192,11 +198,43 @@
         <script>
             if (window.location.search.includes('thanks=1')) { document.getElementById('thank-you-banner').style.display = 'block'; }
         </script>
+        <script>
+        (function () {
+            var c = document.querySelector('.vs'); if (!c) return;
+            var sl = c.querySelectorAll('.vs-slide'), th = c.querySelectorAll('.vs-thumb'), i = 0, t;
+            function go(n) { i = (n + sl.length) % sl.length; sl.forEach(function (s, k) { s.classList.toggle('on', k === i); }); th.forEach(function (b, k) { b.classList.toggle('on', k === i); }); }
+            function auto() { clearInterval(t); if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) t = setInterval(function () { go(i + 1); }, 4500); }
+            c.querySelector('.vs-nav.prev').onclick = function () { go(i - 1); auto(); };
+            c.querySelector('.vs-nav.next').onclick = function () { go(i + 1); auto(); };
+            th.forEach(function (b, k) { b.onclick = function () { go(k); auto(); }; });
+            var x0 = null, f = c.querySelector('.vs-frame');
+            f.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+            f.addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) { go(i + (d < 0 ? 1 : -1)); auto(); } x0 = null; });
+            c.addEventListener('mouseenter', function () { clearInterval(t); }); c.addEventListener('mouseleave', auto);
+            auto();
+        })();
+        </script>
         <style>
             .vol-tag{font-size:1.15rem;margin:.4rem 0 1.2rem;color:#fff}
             .vol-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
             .vol-intro-text p{line-height:1.7}
             .vol-photo{margin:0;position:relative}
+            .vs img{transform:none!important;box-shadow:none!important;border-radius:0!important}
+            .vs .vs-slide figcaption{color:#fff!important;font-style:normal!important;margin:0!important;text-align:left!important}
+            .vs-frame{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:14px 14px 0 #19E3EE;transform:rotate(-1.5deg);background:#0A2F3F}
+            .vs-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s ease, transform 6s ease;transform:scale(1.04)}
+            .vs-slide.on{opacity:1;transform:scale(1)}
+            .vs-slide img{width:100%;height:100%;object-fit:cover;display:block}
+            .vs-slide figcaption{position:absolute;left:14px;bottom:14px;background:rgba(10,47,63,.82);color:#fff;font-weight:600;font-size:.9rem;padding:6px 12px;border-radius:999px;border-left:4px solid #19E3EE}
+            .vs-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#0A2F3F;font-size:1.6rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+            .vs-nav:hover{background:#19E3EE}
+            .vs-nav.prev{left:10px}.vs-nav.next{right:10px}
+            .vs-thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:26px}
+            .vs-thumb{padding:0;border:3px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;aspect-ratio:1/1;background:none;opacity:.6;transition:.2s}
+            .vs-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+            .vs-thumb.on,.vs-thumb:hover{opacity:1;border-color:#007A87}
+            @media (max-width:600px){.vs-frame{transform:none;box-shadow:8px 8px 0 #19E3EE}.vs-thumbs{gap:5px}}
+
             .vol-photo img{width:100%;border-radius:18px;box-shadow:14px 14px 0 #19E3EE;display:block;transform:rotate(-1.5deg)}
             .vol-photo figcaption{margin-top:22px;text-align:center;font-style:italic;color:#007A87}
             .vol-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
