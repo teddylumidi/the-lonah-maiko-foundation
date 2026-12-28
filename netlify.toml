@@ -1,7 +1,6 @@
-# Static site: no build step.
 [build]
   publish = "."
-  # Skip the Netlify deploy (and its credits) when a commit only changes
-  # content edited in Pages CMS. The site reads those files live from GitHub.
-  # Exit code 0 = skip deploy, 1 = deploy.
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)data' ':(exclude)Images/uploads' ':(exclude).pages.yml'"
+  # Skip the build only when every change since the last published deploy is content
+  # (data/, Images/uploads, .pages.yml). Any page/CSS/image change builds.
+  # If the previous ref is unknown or equal to this one, build (never skip by accident).
+  ignore = "[ -n \"$CACHED_COMMIT_REF\" ] && [ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git cat-file -e \"$CACHED_COMMIT_REF\" 2>/dev/null && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- . ':(exclude)data' ':(exclude)Images/uploads' ':(exclude).pages.yml'"
