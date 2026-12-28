@@ -149,20 +149,20 @@
             <p class="section-subtitle">See the latest from our programmes, camps and community visits.</p>
             <div class="social-feeds">
                 <div class="feed-card">
-                    <h4>Facebook</h4>
-                    <div class="fb-wrap">
-                        <iframe title="The Lonah Maiko Foundation on Facebook" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61596920833332&amp;tabs=timeline&amp;width=500&amp;height=560&amp;small_header=false&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false" width="500" height="560" style="border:none;overflow:hidden;width:100%;max-width:500px" scrolling="no" frameborder="0" allowfullscreen="true" allow="encrypted-media" loading="lazy"></iframe>
+                    <div class="feed-head"><span class="feed-ico" style="background:#1877F2" aria-hidden="true">f</span><div><h4>Facebook</h4><span class="feed-handle">The Lonah Maiko Foundation</span></div></div>
+                    <div class="feed-media fb-wrap">
+                        <iframe title="The Lonah Maiko Foundation on Facebook" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61596920833332&amp;tabs=timeline&amp;width=500&amp;height=460&amp;small_header=false&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false" width="500" height="460" style="border:none;overflow:hidden;width:100%;max-width:500px" scrolling="no" frameborder="0" allowfullscreen="true" allow="encrypted-media" loading="lazy"></iframe>
                     </div>
                     <a href="https://www.facebook.com/profile.php?id=61596920833332" target="_blank" rel="noopener noreferrer" class="button feed-btn">Follow on Facebook</a>
                 </div>
                 <div class="feed-card yt-card">
-                    <h4>YouTube</h4>
-                    <div class="yt-embed"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UU6BMrFhHioGF2kLFhdRSCfg" title="Latest videos from The Lonah Maiko Foundation on YouTube" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+                    <div class="feed-head"><span class="feed-ico" style="background:#FF0000" aria-hidden="true">&#9658;</span><div><h4>YouTube</h4><span class="feed-handle">@lonahmaikofoundation</span></div></div>
+                    <div class="feed-media yt-media"><div class="yt-embed"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UU6BMrFhHioGF2kLFhdRSCfg" title="Latest videos from The Lonah Maiko Foundation on YouTube" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="yt-note">New videos from our camps, outreach and community visits appear here automatically.</p></div>
                     <a href="https://www.youtube.com/@lonahmaikofoundation?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="button feed-btn">Subscribe on YouTube</a>
                 </div>
                 <div class="feed-card">
-                    <h4>TikTok</h4>
-                    <div class="tt-wrap">
+                    <div class="feed-head"><span class="feed-ico" style="background:#000" aria-hidden="true">&#9834;</span><div><h4>TikTok</h4><span class="feed-handle">@the.lonah.maiko.f</span></div></div>
+                    <div class="feed-media tt-wrap">
                         <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@the.lonah.maiko.f" data-unique-id="the.lonah.maiko.f" data-embed-type="creator" style="max-width:100%;min-width:260px;margin:0"><section><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@the.lonah.maiko.f">@the.lonah.maiko.f</a></section></blockquote>
                     </div>
                     <a href="https://www.tiktok.com/@the.lonah.maiko.f" target="_blank" rel="noopener noreferrer" class="button feed-btn">Follow on TikTok</a>
@@ -183,6 +183,22 @@
                 @media (max-width:1000px){.social-feeds{grid-template-columns:1fr 1fr}}
                 @media (max-width:700px){.social-feeds{grid-template-columns:1fr}}
                 .tt-wrap{display:flex;justify-content:center;min-height:300px}
+                /* uniform social cards */
+                .social-feeds{align-items:stretch!important}
+                .feed-card{display:flex;flex-direction:column;text-align:left!important;padding:18px!important;border-top:4px solid #19E3EE}
+                .feed-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+                .feed-head h4{margin:0!important;font-size:1.15rem!important;color:#0A2F3F}
+                .feed-handle{font-size:.85rem;color:#007A87;word-break:break-all}
+                .feed-ico{flex:0 0 40px;height:40px;border-radius:10px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;font-family:Arial,sans-serif}
+                .feed-media{height:460px;border-radius:12px;overflow:hidden;background:#f2f6f8;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0!important}
+                .feed-media iframe{max-width:100%!important}
+                .tt-wrap{overflow-y:auto;justify-content:flex-start}
+                .yt-media{background:#0A2F3F;padding:0}
+                .yt-media .yt-embed{width:100%;border-radius:0}
+                .yt-note{color:#cfeff2;font-size:.9rem;text-align:center;padding:14px 18px;margin:0}
+                .feed-btn{margin-top:16px!important;text-align:center}
+                @media (max-width:700px){.feed-media{height:420px}}
+
             </style>
         </section>
         <section class="section container" id="mission-vision">
