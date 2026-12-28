@@ -36,6 +36,11 @@
       "button": false
     },
     {
+      "label": "Volunteer",
+      "url": "volunteer.html",
+      "button": false
+    },
+    {
       "label": "Contact",
       "url": "contact.html",
       "button": false
@@ -74,6 +79,10 @@
     {
       "label": "Get Involved",
       "url": "get-involved-personal.html"
+    },
+    {
+      "label": "Volunteer",
+      "url": "volunteer.html"
     },
     {
       "label": "Contact",

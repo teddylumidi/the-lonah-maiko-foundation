@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Volunteer with The Lonah Maiko Foundation and support girls, children and communities in Kenya.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <title>Volunteer - The Lonah Maiko Foundation</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#0A2F3F">
+</head>
+<body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <header>
+        <div class="header-inner container">
+            <div class="logo">
+                <img data-img="site.logo" src="Images/logo.png" alt="The Lonah Maiko Foundation Logo">
+                <span>The Lonah Maiko Foundation</span>
+            </div>
+                        <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+            <nav id="main-nav" class="main-nav" role="navigation" aria-label="Main navigation">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="education.html" class="nav-link">Education</a>
+                <a href="health.html" class="nav-link">Health</a>
+                <a href="wash.html" class="nav-link">WASH</a>
+                <a href="scholarships.html" class="nav-link">Scholarships</a>
+                <a href="news.html" class="nav-link">News</a>
+                <a href="get-involved-personal.html" class="nav-link">Get Involved</a>
+                <a href="volunteer.html" class="nav-link">Volunteer</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="donate.html" class="nav-link donate-btn">DONATE</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" role="main">
+        <section class="section container">
+            <div id="thank-you-banner" style="display:none;background:#e8f5e9;border:1px solid #a5d6a7;border-radius:8px;padding:1.5rem 2rem;margin:0 auto 2rem;max-width:700px;text-align:center;">
+                <p style="font-size:1.2rem;font-weight:700;color:#2e7d32;margin:0 0 0.5rem;">&#10004; Thank you for volunteering!</p>
+                <p style="color:#388e3c;margin:0;">We have received your details and will contact you soon.</p>
+            </div>
+            <h2 class="section-title">Volunteer With Us</h2>
+            <p class="section-subtitle">Give your time and skills to support girls, children and communities. Tell us a little about yourself and how you would like to help.</p>
+            <div class="form-container">
+                <form id="volunteerForm" method="POST" action="https://formsubmit.co/lonahmaikofoundation@gmail.com">
+                    <input type="hidden" name="_subject" value="New Volunteer - Lonah Maiko Foundation">
+                    <input type="hidden" name="_next" value="https://thelonahmaikofoundation.com/volunteer.html?thanks=1">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="text" name="_honey" style="display:none">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone / WhatsApp *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Where are you based? *</label>
+                        <input type="text" id="location" name="location" required placeholder="Town / County / Country">
+                    </div>
+                    <div class="form-group">
+                        <label for="area">How would you like to help? *</label>
+                        <select id="area" name="area" required>
+                            <option value="">Select an area</option>
+                            <option>Girls empowerment &amp; mentorship</option>
+                            <option>Education &amp; tutoring</option>
+                            <option>Health &amp; medical camps</option>
+                            <option>WASH (water, sanitation &amp; hygiene)</option>
+                            <option>Events &amp; fundraising</option>
+                            <option>Media, photography &amp; social media</option>
+                            <option>Remote / online support</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="availability">Availability *</label>
+                        <select id="availability" name="availability" required>
+                            <option value="">Select availability</option>
+                            <option>Weekdays</option>
+                            <option>Weekends</option>
+                            <option>School holidays</option>
+                            <option>Flexible</option>
+                            <option>Remote only</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="skills">Skills or experience</label>
+                        <textarea id="skills" name="skills" rows="4" placeholder="e.g. teaching, nursing, counselling, photography..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Why would you like to volunteer?</label>
+                        <textarea id="message" name="message" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="button">Send My Details</button>
+                </form>
+            </div>
+        </section>
+        <script>
+            if (window.location.search.includes('thanks=1')) { document.getElementById('thank-you-banner').style.display = 'block'; }
+        </script>
+    </main>
+
+        <footer role="contentinfo">
+        <div class="footer-inner container">
+            <div class="footer-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="education.html" class="nav-link">Education</a>
+                <a href="health.html" class="nav-link">Health</a>
+                <a href="wash.html" class="nav-link">WASH</a>
+                <a href="scholarships.html" class="nav-link">Scholarships</a>
+                <a href="news.html" class="nav-link">News</a>
+                <a href="get-involved-personal.html" class="nav-link">Get Involved</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="donate.html" class="nav-link">Donate</a>
+            </div>
+            <div class="footer-contact">
+                <p><strong>Tel:</strong> <a href="tel:+254141068534">+254 141 068 534</a></p>
+                <p><strong>Email:</strong> <a href="mailto:lonah@thelonahmaikofoundation.com">lonah@thelonahmaikofoundation.com</a></p>
+            </div>
+            <div class="footer-copyright">&copy; 2026 The Lonah Maiko Foundation. All rights reserved.</div>
+            <div class="social" aria-label="Social media links">
+                <a href="https://www.facebook.com/profile.php?id=61596920833332" title="Facebook" target="_blank" rel="noopener noreferrer" class="social-icon facebook-icon" aria-label="Facebook">f</a>
+                <a href="https://www.youtube.com/@lonahmaikofoundation" title="YouTube" target="_blank" rel="noopener noreferrer" class="social-icon youtube-icon" aria-label="YouTube">&#9658;</a>
+                <a href="https://www.tiktok.com/@the.lonah.maiko.f" title="TikTok" target="_blank" rel="noopener noreferrer" class="social-icon tiktok-icon" aria-label="TikTok">&#9834;</a>
+            </div>
+        </div>
+    </footer>
+
+<script src="js/main.js" defer></script>
+
+    <style>
+        .form-container {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 119, 190, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .button {
+            width: 100%;
+            padding: 1rem;
+            background: #218838;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .button:hover {
+            background: #1a6b2c;
+        }
+    </style>
+</body>
+</html>
